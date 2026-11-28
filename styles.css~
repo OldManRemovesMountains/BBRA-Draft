@@ -1,0 +1,522 @@
+/*
+=====
+ BASE
+=====
+*/
+
+@font-face {
+  font-display: swap;
+  font-family: 'Istok Web';
+  font-style: normal;
+  font-weight: 400;
+  src: url(media/fonts/IstokWeb-Regular.ttf) format('truetype');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff;
+  color: #222;
+  font: 1rem/1.5 'Istok Web', system-ui, sans-serif;
+}
+
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+/*
+=======
+ LAYOUT
+=======
+*/
+
+.container {
+  margin-inline: auto;
+  max-width: 72rem;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.flow > * + * {
+  margin-block-start: 1em;
+}
+
+.section {
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.section--top {
+  padding-block-start: clamp(1rem, 2.5vw, 2rem);
+}
+
+.split {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+/*
+========
+ MODULES
+========
+*/
+
+/* .banner */
+/* The banner class is a display intended for the about page values section. It displays a
+     transparent panel and holds three items in a grid. The parent banner class itself could
+     potentially be reused as a panel background for other elements on the site, such as the
+     projects section. The item element is meant to display an icon above a caption in the banner.
+     The title element, naturally, is the banner's title, and the icon element sets the icon style.
+     The list element displays the three items in a grid.*/
+.banner {
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  backdrop-filter: blur(8px) saturate(160%);
+  background: rgb(255 255 255 / 75%);
+  border-radius: 0.5rem;
+  margin-inline: auto;
+  max-width: 48rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.banner__item {
+  display: grid;
+  font-weight: 700;
+  gap: 0.75rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.banner__title {
+  font-size: 1.5rem;
+  margin-block-end: 1.5rem;
+  text-align: center;
+}
+
+.banner__icon {
+  height: 4rem;
+  width: auto;
+}
+
+.banner__list {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* .carousel */
+/* The carousel module styles the front-page carousel with a viewport, captions, arrows, and status
+     dots. */
+.carousel {
+  --carousel-accent: #1a5e63;
+  --carousel-radius: 0.5rem;
+
+  align-self: stretch;
+  contain: size;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 15rem;
+}
+
+.carousel__viewport {
+  border-radius: var(--carousel-radius);
+  grid-area: 1 / 1;
+  overflow: hidden;
+  position: relative;
+  touch-action: pan-y;
+}
+
+.carousel__slide {
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 300ms ease, visibility 0s linear 300ms;
+  visibility: hidden;
+}
+
+.carousel__slide.is-active {
+  opacity: 1;
+  transition: opacity 300ms ease;
+  visibility: visible;
+}
+
+.carousel__image {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.carousel__caption {
+  background: linear-gradient(to top, rgb(0 0 0 / 80%) calc(100% - 2rem), transparent);
+  color: #fff;
+  font-size: 0.9375rem;
+  inset-block-end: 0;
+  inset-inline: 0;
+  line-height: 1.4;
+  padding: 2rem 1rem 0.75rem;
+  position: absolute;
+}
+
+.carousel__control {
+  align-self: center;
+  background: rgb(255 255 255 / 90%);
+  border: 1px solid rgb(0 0 0 / 20%);
+  border-radius: 50%;
+  color: #222;
+  cursor: pointer;
+  display: grid;
+  grid-area: 1 / 1;
+  height: 2.75rem;
+  margin-inline: 0.75rem;
+  place-items: center;
+  width: 2.75rem;
+  z-index: 1;
+}
+
+.carousel__control:hover {
+  background: #fff;
+}
+
+.carousel__control:focus-visible {
+  box-shadow: 0 0 0 2px #fff;
+  outline: 3px solid var(--carousel-accent);
+  outline-offset: 2px;
+}
+
+.carousel__control--prev {
+  justify-self: start;
+}
+
+.carousel__control--next {
+  justify-self: end;
+}
+
+.carousel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  grid-area: 2 / 1;
+  justify-content: center;
+}
+
+.carousel__dot {
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  height: 1.5rem;
+  place-items: center;
+  width: 1.5rem;
+}
+
+.carousel__dot::before {
+  border: 2px solid #767676;
+  border-radius: 50%;
+  content: '';
+  height: 0.625rem;
+  transition: transform 200ms ease;
+  width: 0.625rem;
+}
+
+.carousel__dot:hover::before {
+  border-color: #222;
+}
+
+.carousel__dot[aria-current='true']::before {
+  background: var(--carousel-accent);
+  border-color: var(--carousel-accent);
+  transform: scale(1.3);
+}
+
+.carousel__dot:focus-visible {
+  outline: 3px solid var(--carousel-accent);
+}
+
+.carousel__control[hidden],
+.carousel__dots[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__slide,
+  .carousel__slide.is-active,
+  .carousel__dot::before {
+    transition: none;
+  }
+}
+
+/* .hero */
+/* The hero module serves the purpose of drawing a large banner at the top of the page, with a
+     text element which styles the hero title. */
+.hero {
+  background:
+    linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
+    url(media/landscape-placeholder.png) center / cover;
+  display: grid;
+  min-height: calc(100svh - 4.5rem);
+  padding: clamp(4rem, 10vw, 7rem);
+  place-items: center;
+}
+
+.hero__text {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* .media */
+/* The media module serves the general purpose of displaying two objects next to one another.
+     The body element styles the text. */
+.media {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.media__body {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+/* .nav */
+/* The nav module serves the purpose of styling the navbar and its contents. The main class
+     contains rules for the header background and position, while the content, title, and link
+     elements control the position of navbar objects and text styles. The toggle element is the
+     hamburger button, which starts hidden and is shown by the script. */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav::before {
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  background: rgb(182 200 185 / 55%);
+  content: '';
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.nav__content {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  padding-block: 0.75rem;
+  position: relative;
+}
+
+.nav__title {
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.nav__link {
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  display: block;
+  padding-block: 0.75rem;
+  text-align: center;
+}
+
+.nav__link:hover {
+    background-color: rgb(0 0 0 / 8%);
+}
+
+.nav__toggle {
+  background: none;
+  border: 0;
+  border-radius: 0.25rem;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  height: 2.75rem;
+  place-items: center;
+  width: 2.75rem;
+}
+
+.nav__toggle:hover {
+  background: rgb(0 0 0 / 8%);
+}
+
+.nav__toggle[hidden] {
+  display: none;
+}
+
+.nav__close-icon {
+  display: none;
+}
+
+.nav__toggle.is-open .nav__open-icon {
+  display: none;
+}
+
+.nav__toggle.is-open .nav__close-icon {
+  display: block;
+}
+
+.nav__links--menu {
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  background: rgb(182 200 185 / 55%);
+  display: none;
+  flex-direction: column;
+  gap: 0;
+  padding: 0.5rem 0.5rem;
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  text-align: right;
+  top: 100%;
+  width: 10rem;
+}
+
+.nav__links--menu.is-open {
+  display: flex;
+}
+
+/* .portrait*/
+/* The frame module currently exists as a dummy placeholder for the homepage carousel. It is meant
+     to size the placeholder image to the size of the projects module.*/
+.portrait {
+  align-self: center;
+  height: 100vh;
+  justify-self: end;
+  min-height: 12rem;
+  object-fit: cover;
+  width: 20vw;
+}
+
+@media (max-width: 64rem) {
+    .portrait {
+	min-height: 0vh;
+	height: 0vh;
+    }
+}
+/* .projects */
+/* The projects module serves the purpose of displaying links to various projects with their
+     icon and a brief description with a title. It utilizes the media module for its elements. */
+.projects {
+  display: grid;
+  gap: 1rem;
+}
+
+.projects__icon {
+  width: clamp(3rem, 8vw, 6.25rem);
+}
+
+.projects__title {
+  font-size: 1.125rem;
+  margin-block-end: 0.25rem;
+}
+
+.projects__description {
+  font-size: 0.95rem;
+}
+
+/* .quote*/
+/* The quote module exists for the purpose of adding a stylish mission statement on the front page
+     displayed to the first third of the screen. The media query adjusts it for mobile.*/
+.quote {
+  padding: 4rem 34vw;
+}
+
+@media (max-width: 64rem) {
+  .quote {
+    padding-inline: 10vw;
+  }
+}
+
+.quote__text {
+  font-size: 1.35rem;
+}
+
+/* .scenery */
+/* The scenery module sets a fixed photo background for the values section of the about page.
+     The ::before rule displays the photo as a fixed layer behind the content, and clip-path keeps
+     it from showing outside the scenery section. */
+.scenery {
+  clip-path: inset(0);
+}
+
+.scenery::before {
+  background: url(media/calm.jpg) center / cover;
+  content: '';
+  inset: 0;
+  position: fixed;
+  z-index: -1;
+}
+
+/* .values */
+/* The values class is a display grid which draws columns of text. This is for the values section of the about
+     page. The media query contains alignment rules for the desktop website.*/
+.values {
+  display: grid;
+  gap: 4rem;
+}
+
+@media (min-width: 64rem) {
+  .values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .values__item:nth-child(2) {
+    text-align: center;
+  }
+
+  .values__item:nth-child(3) {
+    text-align: end;
+  }
+}
+
+/*
+==========
+ UTILITIES
+==========
+*/
+.highlight {
+  background: #fff;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  box-shadow: -0.35em 0 0 #fff, 0.35em 0 0 #fff;
+  line-height: 1.6;
+  opacity: 0.85;
+  padding-block: 0.3em;
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
