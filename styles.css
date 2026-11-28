@@ -45,7 +45,7 @@ ol[role='list'] {
 
 .container {
   margin-inline: auto;
-  max-width: 72rem;
+  max-width: max(72rem, 80vw);
   padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
