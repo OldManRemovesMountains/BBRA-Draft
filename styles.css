@@ -121,22 +121,26 @@ ol[role='list'] {
 .carousel {
   --carousel-accent: #1a5e63;
   --carousel-radius: 0.5rem;
-
+  --carousel-width: min(100cqw, (100cqh - 2.25rem) * 16 / 9);
+ 
+  align-content: center;
   align-self: stretch;
-  contain: size;
+  container-type: size;
   display: grid;
   gap: 0.75rem;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr) auto;
   min-height: 15rem;
 }
 
 .carousel__viewport {
+  aspect-ratio: 16 / 9;
   border-radius: var(--carousel-radius);
   grid-area: 1 / 1;
+  justify-self: center;
   overflow: hidden;
   position: relative;
   touch-action: pan-y;
+  width: var(--carousel-width);
 }
 
 .carousel__slide {
@@ -180,7 +184,7 @@ ol[role='list'] {
   display: grid;
   grid-area: 1 / 1;
   height: 2.75rem;
-  margin-inline: 0.75rem;
+  margin-inline: calc((100cqw - var(--carousel-width)) / 2 + 0.75rem);
   place-items: center;
   width: 2.75rem;
   z-index: 1;
@@ -401,6 +405,12 @@ ol[role='list'] {
 
 .nav__links--menu.is-open {
   display: flex;
+}
+
+@media (max-width: 64rem) {
+    .nav__title {
+	font-size: 0.75rem;
+    }
 }
 
 /* .portrait*/
