@@ -437,6 +437,7 @@ ol[role='list'] {
 .projects {
   display: grid;
   gap: 1rem;
+  max-width: 48rem;
 }
 
 .projects__icon {
