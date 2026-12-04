@@ -55,10 +55,7 @@ if (menuButton && menuLinks) {
 =========
 */
 
-const SWIPE_DISTANCE = 50;
-
 function setUpCarousel(carousel) {
-  const viewport = carousel.querySelector('[data-js="carousel-viewport"]');
   const slides = carousel.querySelectorAll('[data-js="carousel-slide"]');
   const prevButton = carousel.querySelector('[data-js="carousel-prev"]');
   const nextButton = carousel.querySelector('[data-js="carousel-next"]');
@@ -66,8 +63,6 @@ function setUpCarousel(carousel) {
 
   const dots = [];
   let current = 0;
-  let swipeStartX = null;
-  let swipeStartY = null;
 
   if (slides.length < 2) {
     return;
@@ -116,57 +111,6 @@ function setUpCarousel(carousel) {
     showSlide(current + 1);
   });
 
-  carousel.addEventListener('keydown', function(event) {
-    if (event.key === 'ArrowLeft') {
-      showSlide(current - 1);
-    } else if (event.key === 'ArrowRight') {
-      showSlide(current + 1);
-    } else {
-      return;
-    }
-
-    event.preventDefault();
-
-    if (dots.includes(document.activeElement)) {
-      dots[current].focus();
-    }
-  });
-
-  viewport.addEventListener('pointerdown', function(event) {
-    if (event.pointerType === 'mouse') {
-      return;
-    }
-
-    swipeStartX = event.clientX;
-    swipeStartY = event.clientY;
-  });
-
-  viewport.addEventListener('pointerup', function(event) {
-    if (swipeStartX === null) {
-      return;
-    }
-
-    const distanceX = event.clientX - swipeStartX;
-    const distanceY = event.clientY - swipeStartY;
-    swipeStartX = null;
-    swipeStartY = null;
-
-    if (Math.abs(distanceX) < SWIPE_DISTANCE ||
-        Math.abs(distanceX) <= Math.abs(distanceY)) {
-      return;
-    }
-
-    if (distanceX < 0) {
-      showSlide(current + 1);
-    } else {
-      showSlide(current - 1);
-    }
-  });
-
-  viewport.addEventListener('pointercancel', function() {
-    swipeStartX = null;
-    swipeStartY = null;
-  });
 
   prevButton.hidden = false;
   nextButton.hidden = false;
@@ -178,4 +122,88 @@ const carousels = document.querySelectorAll('[data-js="carousel"]');
 
 for (let i = 0; i < carousels.length; i++) {
   setUpCarousel(carousels[i]);
+}
+
+/*
+=====
+ WORK
+=====
+*/
+ 
+const workList = document.querySelector('[data-js="work"]');
+const workTabs = document.querySelectorAll('[data-js="work-tab"]');
+const reduceMotion =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
+function openWorkTab(tab) {
+  const button = tab.querySelector('[data-js="work-toggle"]');
+ 
+  for (let i = 0; i < workTabs.length; i++) {
+    if (workTabs[i] !== tab) {
+      closeWorkTab(workTabs[i]);
+    }
+  }
+ 
+  tab.classList.add('is-open');
+  button.setAttribute('aria-expanded', 'true');
+ 
+  let wait = 400;
+  let scrollStyle = 'smooth';
+ 
+  if (reduceMotion) {
+    wait = 0;
+    scrollStyle = 'auto';
+  }
+ 
+  setTimeout(function() {
+    tab.scrollIntoView({behavior: scrollStyle, block: 'nearest'});
+  }, wait);
+}
+ 
+function closeWorkTab(tab) {
+  const button = tab.querySelector('[data-js="work-toggle"]');
+ 
+  tab.classList.remove('is-open');
+  button.setAttribute('aria-expanded', 'false');
+}
+ 
+if (workList) {
+  workList.classList.add('work--tabs');
+ 
+  for (let i = 0; i < workTabs.length; i++) {
+    const tab = workTabs[i];
+    const button = tab.querySelector('[data-js="work-toggle"]');
+ 
+    button.hidden = false;
+    closeWorkTab(tab);
+ 
+    button.addEventListener('click', function() {
+      workList.classList.add('work--animated');
+ 
+      if (tab.classList.contains('is-open')) {
+        closeWorkTab(tab);
+      } else {
+        openWorkTab(tab);
+      }
+    });
+  }
+ 
+  document.addEventListener('keydown', function(event) {
+    for (let i = 0; i < workTabs.length; i++) {
+      if (event.key === 'Escape' && workTabs[i].classList.contains('is-open')) {
+        closeWorkTab(workTabs[i]);
+        workTabs[i].querySelector('[data-js="work-toggle"]').focus();
+      }
+    }
+  });
+ 
+  document.addEventListener('click', function(event) {
+    for (let i = 0; i < workTabs.length; i++) {
+      const clickedTab = workTabs[i].contains(event.target);
+ 
+      if (workTabs[i].classList.contains('is-open') && !clickedTab) {
+        closeWorkTab(workTabs[i]);
+      }
+    }
+  });
 }

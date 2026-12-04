@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-ca">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORG | Our Work</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="container nav__content">
+        <a class="nav__title" href="index.html">Organization Website</a>
+        <nav aria-label="Main">
+          <button class="nav__toggle" type="button" aria-controls="nav-menu" aria-label="Menu" data-js="menu-toggle" hidden>
+            <svg class="nav__open-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentcolor" stroke-linecap="round" stroke-width="2"/>
+            </svg>
+            <svg class="nav__close-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentcolor" stroke-linecap="round" stroke-width="2"/>
+            </svg>
+          </button>
+          <ul class="nav__links" id="nav-menu" role="list" data-js="menu-links">
+            <li><a class="nav__link" href="our-work.html">Our Work</a></li>
+            <li><a class="nav__link" href="#">Results & Resources</a></li>
+            <li><a class="nav__link" href="about.html">About Us</a></li>
+            <li><a class="nav__link" href="contact.html">Contact Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <!-- /.nav -->
+
+    <main class="section section--top">
+      <h1 class="container">Our Work</h1>
+
+      <div class="work" data-js="work">
+        <article class="work__item">
+          <h2 class="work__name">Project One</h2>
+          <div class="work__tab" data-js="work-tab">
+            <img class="work__cover" src="media/test.jpg" alt="" width="1600" height="900">
+            <button class="work__toggle" type="button" aria-expanded="false" aria-controls="project-one-details" aria-label="Project One details" data-js="work-toggle" hidden>
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+              </svg>
+            </button>
+            <div class="work__details flow" id="project-one-details">
+              <div class="work__gallery">
+                <img class="work__image" src="media/test.jpg" alt="Describe what this photo shows" width="1600" height="900">
+                <img class="work__image" src="media/test2.jpg" alt="Describe what this photo shows" width="1600" height="900" loading="lazy">
+                <img class="work__image" src="media/test3.jpg" alt="Describe what this photo shows" width="1600" height="900" loading="lazy">
+              </div>
+              <h3>About Project One</h3>
+              <p>Project One is an ongoing project. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="work__item work__item--past">
+          <h2 class="work__name">Project Two</h2>
+          <div class="work__tab" data-js="work-tab">
+            <img class="work__cover" src="media/test.jpg" alt="" width="1600" height="900">
+            <button class="work__toggle" type="button" aria-expanded="false" aria-controls="project-two-details" aria-label="Project Two details" data-js="work-toggle" hidden>
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+              </svg>
+            </button>
+            <div class="work__details flow" id="project-two-details">
+              <div class="work__gallery">
+                <img class="work__image" src="media/test.jpg" alt="Describe what this photo shows" width="1600" height="900">
+                <img class="work__image" src="media/test2.jpg" alt="Describe what this photo shows" width="1600" height="900" loading="lazy">
+                <img class="work__image" src="media/test3.jpg" alt="Describe what this photo shows" width="1600" height="900" loading="lazy">
+              </div>
+              <h3>About Project Two</h3>
+              <p>Project Two ran until 2023 and is no longer active. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="work__item">
+          <h2 class="work__name">Project Three</h2>
+          <div class="work__tab" data-js="work-tab">
+            <img class="work__cover" src="media/test.jpg" alt="" width="1600" height="900">
+            <button class="work__toggle" type="button" aria-expanded="false" aria-controls="project-three-details" aria-label="Project Three details" data-js="work-toggle" hidden>
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+              </svg>
+            </button>
+            <div class="work__details flow" id="project-three-details">
+              <div class="work__gallery">
+                <img class="work__image" src="media/test.jpg" alt="Describe what this photo shows" width="1600" height="900">
+                <img class="work__image" src="media/test2.jpg" alt="Describe what this photo shows" width="1600" height="900" loading="lazy">
+                <img class="work__image" src="media/test3.jpg" alt="Describe what this photo shows" width="1600" height="900" loading="lazy">
+              </div>
+              <h3>About Project Three</h3>
+              <p>Project Three is an ongoing project. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <!-- /.work -->
+    </main>
+
+    <footer>
+    </footer>
+    <!-- /.footer -->
+  </body>
+</html>
