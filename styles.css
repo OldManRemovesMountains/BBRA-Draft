@@ -9,7 +9,7 @@
   font-family: 'Istok Web';
   font-style: normal;
   font-weight: 400;
-  src: url(media/fonts/IstokWeb-Regular.ttf) format('truetype');
+  src: url(media/font/IstokWeb-Regular.ttf) format('truetype');
 }
 
 *,
@@ -87,9 +87,15 @@ input[type=submit] {
 }
 
 .split--rightheavy {
-    display: grid;
-    gap: 2.5rem;
     grid-template-columns: 1fr 2fr;
+}
+
+@media (max-width: 64rem) {
+    .split--rightheavy {
+	display: flex;
+	gap: 1.5rem;
+	flex-wrap: wrap;
+    }
 }
 
 /*
@@ -328,6 +334,16 @@ input[type=submit] {
   text-align: center;
 }
 
+.hero--slim {
+    min-height: 20svh;
+}
+
+@media (min-width: 64rem) {
+    .hero__text {
+	text-align: top;
+    }
+}
+
 /* .media */
 /* The media module serves the general purpose of displaying two objects next to one another.
      The body element styles the text. */
@@ -377,7 +393,7 @@ input[type=submit] {
 
 .nav__title {
   color: inherit;
-  font-size: 1.25rem;
+  font-size: 1.75rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -454,7 +470,8 @@ input[type=submit] {
 
 @media (max-width: 64rem) {
     .nav__title {
-	font-size: 0.75rem;
+	font-size: 1.5rem;
+	max-width: 50vw
     }
 }
 
@@ -486,7 +503,7 @@ input[type=submit] {
 }
 
 .projects__icon {
-  width: clamp(5rem, 8vw, 6.25rem);
+  width: clamp(6.25rem, 8vw, 6.25rem);
 }
 
 .projects__title {
@@ -497,6 +514,7 @@ input[type=submit] {
 .projects__description {
   font-size: 0.95rem;
 }
+
 
 /* .quote*/
 /* The quote module exists for the purpose of adding a stylish mission statement on the front page
@@ -743,7 +761,30 @@ input[type=submit] {
 .work--tabs .work__item:nth-child(even) .work__toggle {
   right: 0.25rem;
 }
- 
+
+@media (max-width: 48rem) {
+    .work--tabs .work__details {
+	display: flex;
+	flex-direction: column;
+	gap: 1em;
+    }
+
+    .work--tabs .work__details > * {
+	margin-block-start: 0;
+    }
+
+    .work--tabs .work__gallery {
+	grid-template-columns: 1fr;
+	margin-block-end: 3rem;
+	margin-block-start: auto;
+	order: 1;
+    }
+
+    .work--tabs .work__image:nth-child(n + 2) {
+	display: none;
+    }
+}
+
 @media (min-width: 48rem) {
   .work {
     --work-tab-width: min(36rem, 45cqw);
