@@ -167,13 +167,11 @@ function closeWorkTab(tab) {
 }
 
 if (workList) {
-  workList.classList.add('work--tabs');
 
   for (let i = 0; i < workTabs.length; i++) {
     const tab = workTabs[i];
     const button = tab.querySelector('[data-js="work-toggle"]');
 
-    button.hidden = false;
     closeWorkTab(tab);
 
     button.addEventListener('click', function() {

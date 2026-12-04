@@ -40,7 +40,7 @@
           <h2 class="work__name">Land Lovers' Network</h2>
           <div class="work__tab" data-js="work-tab">
             <img class="work__cover" src="media/test.jpg" alt="" width="1600" height="900">
-            <button class="work__toggle" type="button" aria-expanded="false" aria-controls="land-lovers-network-details" aria-label="Land Lovers' Network details" data-js="work-toggle" hidden>
+            <button class="work__toggle" type="button" aria-expanded="false" aria-controls="land-lovers-network-details" aria-label="Land Lovers' Network details" data-js="work-toggle">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                 <path d="M15 6l-6 6 6 6" fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
               </svg>
@@ -61,7 +61,7 @@
           <h2 class="work__name">Save Our Slopes</h2>
           <div class="work__tab" data-js="work-tab">
             <img class="work__cover" src="media/test.jpg" alt="" width="1600" height="900">
-            <button class="work__toggle" type="button" aria-expanded="false" aria-controls="save-our-slopes-details" aria-label="Save Our Slopes details" data-js="work-toggle" hidden>
+            <button class="work__toggle" type="button" aria-expanded="false" aria-controls="save-our-slopes-details" aria-label="Save Our Slopes details" data-js="work-toggle">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                 <path d="M15 6l-6 6 6 6" fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
               </svg>
@@ -82,7 +82,7 @@
           <h2 class="work__name">Water Democracy & Watershed Assemblies</h2>
           <div class="work__tab" data-js="work-tab">
             <img class="work__cover" src="media/test.jpg" alt="" width="1600" height="900">
-            <button class="work__toggle" type="button" aria-expanded="false" aria-controls="water-democracy-details" aria-label="Water Democracy details" data-js="work-toggle" hidden>
+            <button class="work__toggle" type="button" aria-expanded="false" aria-controls="water-democracy-details" aria-label="Water Democracy details" data-js="work-toggle">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                 <path d="M15 6l-6 6 6 6" fill="none" stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
               </svg>
@@ -99,8 +99,9 @@
             </div>
           </div>
         </article>
-      </div>
-      <!-- /.work -->
+      </div>  
+<!-- /.work -->
+<script>document.querySelector('[data-js="work"]').classList.add('work--tabs');</script>
     </main>
 
     <footer class="footer">
