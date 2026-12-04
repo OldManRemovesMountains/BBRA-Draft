@@ -111,7 +111,6 @@ function setUpCarousel(carousel) {
     showSlide(current + 1);
   });
 
-
   prevButton.hidden = false;
   nextButton.hidden = false;
   dotBox.hidden = false;
@@ -129,57 +128,57 @@ for (let i = 0; i < carousels.length; i++) {
  WORK
 =====
 */
- 
+
 const workList = document.querySelector('[data-js="work"]');
 const workTabs = document.querySelectorAll('[data-js="work-tab"]');
 const reduceMotion =
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- 
+
 function openWorkTab(tab) {
   const button = tab.querySelector('[data-js="work-toggle"]');
- 
+
   for (let i = 0; i < workTabs.length; i++) {
     if (workTabs[i] !== tab) {
       closeWorkTab(workTabs[i]);
     }
   }
- 
+
   tab.classList.add('is-open');
   button.setAttribute('aria-expanded', 'true');
- 
+
   let wait = 400;
   let scrollStyle = 'smooth';
- 
+
   if (reduceMotion) {
     wait = 0;
     scrollStyle = 'auto';
   }
- 
+
   setTimeout(function() {
     tab.scrollIntoView({behavior: scrollStyle, block: 'nearest'});
   }, wait);
 }
- 
+
 function closeWorkTab(tab) {
   const button = tab.querySelector('[data-js="work-toggle"]');
- 
+
   tab.classList.remove('is-open');
   button.setAttribute('aria-expanded', 'false');
 }
- 
+
 if (workList) {
   workList.classList.add('work--tabs');
- 
+
   for (let i = 0; i < workTabs.length; i++) {
     const tab = workTabs[i];
     const button = tab.querySelector('[data-js="work-toggle"]');
- 
+
     button.hidden = false;
     closeWorkTab(tab);
- 
+
     button.addEventListener('click', function() {
       workList.classList.add('work--animated');
- 
+
       if (tab.classList.contains('is-open')) {
         closeWorkTab(tab);
       } else {
@@ -187,7 +186,7 @@ if (workList) {
       }
     });
   }
- 
+
   document.addEventListener('keydown', function(event) {
     for (let i = 0; i < workTabs.length; i++) {
       if (event.key === 'Escape' && workTabs[i].classList.contains('is-open')) {
@@ -196,11 +195,11 @@ if (workList) {
       }
     }
   });
- 
+
   document.addEventListener('click', function(event) {
     for (let i = 0; i < workTabs.length; i++) {
       const clickedTab = workTabs[i].contains(event.target);
- 
+
       if (workTabs[i].classList.contains('is-open') && !clickedTab) {
         closeWorkTab(workTabs[i]);
       }
