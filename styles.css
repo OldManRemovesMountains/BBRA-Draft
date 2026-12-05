@@ -40,9 +40,19 @@
   padding: 0;
 }
 
+a {
+    text-decoration: none;
+    color: rgb(11, 13, 21);
+}
+
+a:hover {
+    color: rgb(31, 61, 55);
+    transition: 0.075s;
+}
+
 body {
-  background: #f4f2ea;
-  color: #0f2919;
+  background: rgb(244, 242, 234);
+  color: rgb(11, 13, 21);
   font: 1rem/1.5 'Istok Web', system-ui, sans-serif;
 }
 
@@ -86,6 +96,10 @@ ol[role='list'] {
   display: grid;
   gap: 2.5rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.split--center {
+    align-items: center;
 }
 
 .split--rightheavy {
@@ -294,6 +308,22 @@ ol[role='list'] {
   }
 }
 
+
+/* .divider*/
+.divider {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    padding-top: 0.75rem;
+}
+
+.divider::before,
+.divider::after {
+    border-bottom: 1px solid #222;
+    content: '';
+    flex: 1;
+}
+
 /* .footer*/
 /* */
 .footer {
@@ -429,6 +459,10 @@ ol[role='list'] {
   text-decoration: none;
 }
 
+.nav__title:hover {
+    color: rgb(21, 13, 60);
+}
+
 .nav__links {
   display: flex;
   flex-wrap: wrap;
@@ -506,12 +540,31 @@ ol[role='list'] {
   }
 }
 
+
+/* .news*/
+.news {
+    display: block;
+    padding: 0 1.5rem 0;
+}
+
+.news-header {
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+
+.news__title {
+  font-size: 1.45rem;
+  margin-bottom: 0.75rem;
+  text-decoration: none;
+}
+
 /* .portrait*/
 /* The frame module currently exists as a dummy placeholder for the homepage carousel. It is meant
      to size the placeholder image to the size of the projects module.*/
 .portrait {
   align-self: center;
-  height: 100vh;
+  height: calc(100vh - 4.5rem);
   justify-self: end;
   min-height: 12rem;
   object-fit: cover;
@@ -565,6 +618,41 @@ ol[role='list'] {
   }
 }
 
+/* .resource-box*/
+/* */
+
+.resource-box {
+  background:
+    linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
+    url(media/landscape-placeholder.png) center / cover;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(4rem, 10vw, 7rem);
+    text-align: center;
+    gap: 2rem;
+}
+
+.resource-box__title {
+    font-size: 1.75rem;
+}
+
+.resource-box__links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.5rem 2rem;
+}
+
+.resource-box__link {
+    font-size: 1.25rem;
+    color: rgb(255, 240, 250);
+}
+
+.resource-box__link:hover {
+    color: #ca0292;
+    transition: 0.15s
+}
+
+
 /* .scenery */
 /* The scenery module sets a fixed photo background for the values section of the about page.
      The ::before rule displays the photo as a fixed layer behind the content, and clip-path keeps
@@ -586,7 +674,7 @@ ol[role='list'] {
      page. The media query contains alignment rules for the desktop website.*/
 .values {
   display: grid;
-  gap: 4.5rem;
+  gap: 5rem;
 }
 
 @media (min-width: 64rem) {
@@ -881,6 +969,10 @@ ol[role='list'] {
 */
 .about {
     font-size: 1.25rem;
+}
+
+.center {
+    text-align: center;
 }
 
 .highlight {
