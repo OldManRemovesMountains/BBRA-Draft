@@ -468,10 +468,6 @@ ol[role='list'] {
   padding-block: 0.75rem;
 }
 
-.nav__link[aria-current='page'] {
-  text-decoration: underline;
-}
-
 .nav__toggle {
   background: none;
   border: 0;
