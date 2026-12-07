@@ -757,6 +757,11 @@ ol[role='list'] {
   padding-block: 0.3em;
 }
 
+.hyperlink {
+    color: #3685d5;
+    text-decoration: underline;
+}
+
 .visually-hidden {
   clip-path: inset(50%);
   height: 1px;
