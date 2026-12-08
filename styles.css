@@ -129,16 +129,10 @@ ol[role='list'] {
 */
 
 /* .banner */
-/* The banner class is a display intended for the about page values section. It displays a
-     transparent panel and holds three items in a grid. The parent banner class itself could
-     potentially be reused as a panel background for other elements on the site, such as the
-     projects section. The item element is meant to display an icon above a caption in the banner.
-     The title element, naturally, is the banner's title, and the icon element sets the icon style.
-     The list element displays the three items in a grid.*/
 .banner {
-  -webkit-backdrop-filter: blur(8px) saturate(160%);
-  backdrop-filter: blur(8px) saturate(160%);
-  background: rgb(255 255 255 / 75%);
+  -webkit-backdrop-filter: blur(2px) saturate(160%);
+  backdrop-filter: blur(2px) saturate(160%);
+  background: rgb(235 237 244 / 75%);
   margin-inline: auto;
   max-width: 48rem;
   padding: clamp(1.5rem, 4vw, 2.5rem);
@@ -170,10 +164,7 @@ ol[role='list'] {
 }
 
 /* .carousel */
-/* The carousel module styles the front-page carousel with a viewport, captions, arrows, and status
-     dots. */
 .carousel {
-  --carousel-accent: #1a5e63;
   --carousel-width: min(100cqw, 100cqh * 16 / 9);
 
   align-content: start;
@@ -216,7 +207,7 @@ ol[role='list'] {
 .carousel__caption {
   background: linear-gradient(to top, rgb(0 0 0 / 80%) calc(100% - 2rem), transparent);
   color: #fff;
-  font-size: 0.9375rem;
+  font-size: 1.25rem;
   inset-block-end: 0;
   inset-inline: 0;
   line-height: 1.4;
@@ -247,7 +238,7 @@ ol[role='list'] {
 
 .carousel__control:focus-visible {
   box-shadow: 0 0 0 2px #fff;
-  outline: 3px solid var(--carousel-accent);
+  outline: 3px solid #1a5e63;
   outline-offset: 2px;
 }
 
@@ -323,6 +314,39 @@ ol[role='list'] {
   }
 }
 
+
+/* .contacts*/
+.contacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 0rem;
+    place-items: center;
+}
+
+.contacts__header {
+    font-size: 1.75rem;
+    text-align: center;
+}
+
+.contacts__body {
+    font-size: 1.25rem;
+    align-self: top;
+}
+
+@media (max-width: 64rem) {
+    .contacts {
+	gap: 0.5rem 2rem;
+    }
+    
+    .contacts__header {
+	font-size: 1.25rem;
+    }
+    
+    .contacts__body {
+	font-size: 1rem;
+    }
+}
+
 /* .divider*/
 .divider {
   align-items: center;
@@ -339,7 +363,6 @@ ol[role='list'] {
 }
 
 /* .footer*/
-/* */
 .footer {
   display: flex;
   flex-direction: column;
@@ -350,11 +373,11 @@ ol[role='list'] {
 }
 
 /* .form*/
-/* */
 .form {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  margin: 0 20vw;
 }
 
 .form__row {
@@ -389,9 +412,13 @@ ol[role='list'] {
   padding: 0.75rem 1.25rem;
 }
 
+@media (max-width: 64rem) {
+    .form {
+	margin: 0 1rem;
+    }
+}
+
 /* .hero */
-/* The hero module serves the purpose of drawing a large banner at the top of the page, with a
-     text element which styles the hero title. */
 .hero {
   background:
     linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
@@ -402,10 +429,8 @@ ol[role='list'] {
 }
 
 .hero__text {
-  color: #fff;
   font-size: clamp(2rem, 5vw, 3.5rem);
   line-height: 1.2;
-  text-align: center;
 }
 
 .hero--slim {
@@ -413,9 +438,13 @@ ol[role='list'] {
   min-height: 20svh;
 }
 
+@media (max-width: 64rem) {
+    .hero--slim {
+	display: grid;
+    }
+}
+
 /* .media */
-/* The media module serves the general purpose of displaying two objects next to one another.
-     The body element styles the text. */
 .media {
   align-items: flex-start;
   display: flex;
@@ -429,10 +458,6 @@ ol[role='list'] {
 }
 
 /* .nav */
-/* The nav module serves the purpose of styling the navbar and its contents. The main class
-     contains rules for the header background and position, while the content, title, and link
-     elements control the position of navbar objects and text styles. The toggle element is the
-     hamburger button, which starts hidden and is shown by the script on smaller screens. */
 .nav {
   background: rgb(210 219 207);
 }
@@ -468,6 +493,10 @@ ol[role='list'] {
   padding-block: 0.75rem;
 }
 
+.nav__link--current {
+    text-decoration: underline;
+}
+
 .nav__toggle {
   background: none;
   border: 0;
@@ -495,14 +524,14 @@ ol[role='list'] {
   display: block;
 }
 
-@media (max-width: 69.99rem) {
+@media (max-width: 70rem) {
   .nav__content {
     position: relative;
   }
 
   .nav__title {
     flex: 1;
-    font-size: 1.25rem;
+    font-size: 0.95rem;
   }
 
   .nav__toggle {
@@ -533,8 +562,8 @@ ol[role='list'] {
 }
 
 .news-header {
-  font-size: 2.5rem;
-  text-align: center;
+    font-size: 2rem;
+    text-align: center;
 }
 
 .news__title {
@@ -542,8 +571,6 @@ ol[role='list'] {
 }
 
 /* .portrait*/
-/* The frame module currently exists as a dummy placeholder for the homepage carousel. It is meant
-     to size the placeholder image to the size of the projects module.*/
 .portrait {
   align-self: stretch;
   aspect-ratio: auto;
@@ -561,8 +588,6 @@ ol[role='list'] {
 }
 
 /* .projects */
-/* The projects module serves the purpose of displaying links to various projects with their
-     icon and a brief description with a title. It utilizes the media module for its elements. */
 .projects {
   display: grid;
   gap: 1rem;
@@ -584,14 +609,12 @@ ol[role='list'] {
 }
 
 /* .quote*/
-/* The quote module exists for the purpose of adding a stylish mission statement on the front page
-     displayed to the first third of the screen. The media query adjusts it for mobile.*/
 .quote {
   padding: 4rem 34vw;
 }
 
 .quote__text {
-  font-size: 1.35rem;
+  font-size: 1.75rem;
   font-weight: 700;
 }
 
@@ -602,7 +625,6 @@ ol[role='list'] {
 }
 
 /* .resource-box*/
-/* */
 .resource-box {
   background:
     linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
@@ -615,7 +637,8 @@ ol[role='list'] {
 }
 
 .resource-box__title {
-  font-size: 1.75rem;
+    font-size: 2rem;
+    text-align: center;
 }
 
 .resource-box__links {
@@ -635,9 +658,6 @@ ol[role='list'] {
 }
 
 /* .scenery */
-/* The scenery module sets a fixed photo background for the values section of the about page.
-     The ::before rule displays the photo as a fixed layer behind the content, and clip-path keeps
-     it from showing outside the scenery section. */
 .scenery {
   clip-path: inset(0);
 }
@@ -651,7 +671,6 @@ ol[role='list'] {
 }
 
 /* .showcase*/
-/* */
 .showcase {
   display: flex;
   flex-direction: column;
@@ -663,13 +682,13 @@ ol[role='list'] {
 }
 
 .showcase__title {
-  text-align: center;
+    text-align: center;
+    font-size: 1.5rem;
 }
 
 /* .values */
-/* The values class is a display grid which draws columns of text. This is for the values section of the about
-     page. The media query contains alignment rules for the desktop website.*/
 .values {
+  font-size: 1.25rem;
   display: grid;
   gap: 5rem;
 }
@@ -689,7 +708,6 @@ ol[role='list'] {
 }
 
 /* .work*/
-/* */
 .work {
   display: flex;
   flex-direction: column;
@@ -748,13 +766,13 @@ ol[role='list'] {
 }
 
 .highlight {
-  background: #fff;
+    -webkit-backdrop-filter: blur(2px) saturate(160%);
+    backdrop-filter: blur(2px) saturate(160%);
+  background: rgb(235 237 244 / 75%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  box-shadow: -0.35em 0 0 #fff, 0.35em 0 0 #fff;
   line-height: 1.6;
-  opacity: 0.85;
-  padding-block: 0.3em;
+  padding: 0.078em 0.35em;
 }
 
 .hyperlink {
