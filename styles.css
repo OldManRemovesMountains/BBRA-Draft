@@ -93,7 +93,7 @@ ol[role='list'] {
 .screen {
   display: flex;
   flex-direction: column;
-  height: 100svh;
+  height: min(100svh, calc(4.5rem + 75vw));
 }
 
 .screen > :last-child {
@@ -200,10 +200,14 @@ ol[role='list'] {
   width: 100%;
 }
 
+carousel__link {
+    display: block;
+    height: 100%;
+}
 .carousel__caption {
   background: linear-gradient(to top, rgb(0 0 0 / 80%) calc(100% - 2rem), transparent);
   color: #fff;
-  font-size: 1.25rem;
+  font-size: clamp(1rem, 5vw, 1.25rem);
   inset-block-end: 0;
   inset-inline: 0;
   line-height: 1.4;
@@ -309,7 +313,7 @@ ol[role='list'] {
 }
 
 .carousel--hero {
-  --carousel-width: 100cqw;
+    --carousel-width: 100cqw;
 }
 
 .carousel--hero .carousel__viewport {
@@ -482,7 +486,8 @@ ol[role='list'] {
 .nav__content {
   align-items: center;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  position: relative;
   gap: 0 1.5rem;
   justify-content: space-between;
   min-height: 4.5rem;
@@ -490,8 +495,9 @@ ol[role='list'] {
 }
 
 .nav__title {
-    font-size: clamp(0.87em, calc(1rem + 1vh), 1.75rem);
+  font-size: clamp(1em, calc(4vw - 0.25rem), 1.625rem);
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .nav__title:hover {
@@ -546,10 +552,7 @@ ol[role='list'] {
     position: relative;
   }
 
-  .nav__title {
-      flex: 1;
-      font-size: 0.87rem;
-  }
+
 
   .nav__toggle {
     display: grid;
