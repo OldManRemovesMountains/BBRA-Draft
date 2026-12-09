@@ -21,10 +21,11 @@
             </svg>
           </button>
           <ul class="nav__links" id="nav-menu" role="list" data-js="menu-links">
-            <li><a class="nav__link" href="our-work.html">Our Work</a></li>
-            <li><a class="nav__link" href="results.html">Results & Resources</a></li>
-            <li><a class="nav__link" href="about.html">About Us</a></li>
-            <li><a class="nav__link" href="contact.html" aria-current="page">Contact Us</a></li>
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="our-work.html">Our Work</a></li>
+          <li><a class="nav__link" href="results.html">Results & Resources</a></li>
+          <li><a class="nav__link" href="about.html">About Us</a></li>
+          <li><a class="nav__link nav__link--current" href="contact.html" aria-current="page">Contact Us</a></li>
           </ul>
         </nav>
       </div>
@@ -38,40 +39,47 @@
       <!-- /.hero -->
 
       <section class="container section section--top">
-	<div class="contacts">
-          <h2 class="contacts__header">Email</h2>
-          <h2 class="contacts__header">Mail</h2>
-	  <p class="contacts__body"><a href="mailto:info@bowbioregion.ca">info@bowbioregion.ca</a></p>
-          <p class="contacts__body">PO Box 45038<br>
-          Calgary, Alberta T2L 1Y4</p>
-	</div>
-      </section>
-      
-      <section class="container section">
-        <form class="form" action="action_page.php" method="post">
+        <div class="contacts">
+          <div class="contacts__item">
+            <h2 class="contacts__header">Email</h2>
+            <p class="contacts__body"><a class="hyperlink" href="mailto:info@bowbioregion.ca">info@bowbioregion.ca</a></p>
+          </div>
+          <div class="contacts__item">
+            <h2 class="contacts__header">Mail</h2>
+            <p class="contacts__body">PO Box 45038<br>
+            Calgary, Alberta T2L 1Y4</p>
+          </div>
+        </div>
+        <!-- /.contacts -->
+
+        <form class="form" action="/contact" method="post" aria-labelledby="form-title">
+          <h2 class="form__title" id="form-title">Send us a message</h2>
           <div class="form__row">
             <div class="form__field">
               <label for="fname">First Name</label>
-              <input type="text" id="fname" name="firstname" placeholder="Your name.." autocomplete="given-name">
+              <input type="text" id="fname" name="firstname" autocomplete="given-name" maxlength="100" required>
             </div>
             <div class="form__field">
-              <label for="lname">Last Name</label>
-              <input type="text" id="lname" name="lastname" placeholder="Your last name.." autocomplete="family-name">
+              <label for="lname">Last Name (optional)</label>
+              <input type="text" id="lname" name="lastname" autocomplete="family-name" maxlength="100">
             </div>
           </div>
           <div class="form__field">
             <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="Your email address.." autocomplete="email">
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required>
           </div>
           <div class="form__field">
-            <label for="subject">Subject</label>
-            <textarea id="subject" name="subject" placeholder="Write something.." rows="3"></textarea>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
           </div>
-          <button type="submit">Submit</button>
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit">Send message</button>
         </form>
         <!-- /.form -->
       </section>
-      <!-- /.split -->
     </main>
 
     <footer class="footer">
