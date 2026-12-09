@@ -495,7 +495,7 @@ carousel__link {
 }
 
 .nav__title {
-  font-size: clamp(1em, calc(4vw - 0.25rem), 1.625rem);
+  font-size: clamp(0.87em, 4vw, 1.625rem);
   font-weight: 700;
   white-space: nowrap;
 }
