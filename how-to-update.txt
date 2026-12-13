@@ -1,0 +1,108 @@
+This is an instructional on how to update the website content.
+
+When updating or adding images, make sure you alter/add alt text to the alt="..." attribute of the
+   image. This is best practice for web accessability. Be as descriptive as possible when writing
+   alt text captions.
+
+To change the style of any part of the website, find the corresponding block of code in the page's
+   HTML document. Find the class attribute in the corresponding tag or parent tag, and find the
+   class in styles.css. There you can modify the style rule for anything with that class. The color
+   and background-color attributes change font colour and background colour accordingly. 
+   https://www.w3schools.com/css is a rich resource for understanding different CSS
+   and HTML rules.
+
+Add desired image or video files to the media folder in the web frontend.
+
+
+====|
+HOME|
+====|
+
+-To update the hero banner image, find the .hero class in styles.css and change the background-image attribute to url('path/to/new/img').
+
+-To update the hero banner text, change the text of the hero__text <p> tag on index.html.
+
+-To update the projects grid, find the .projects section of index.html. There changing projects__icon,
+   projects__title, and projects__body will have the expected results. If adding more projects, this
+   would naturally change the visual harmony, so I recommend moving the carousel section outside of
+   .split tag and adding a second .projects <div> tag to the .split tag. The carousel fills to the 
+   size of its container so it will either need to be put in a split with another element or given its
+   own container specifying the desired height (e.g. .carousel-container { height: 10rem; }. and
+   wrapping the carousel block in this.)
+
+-To change a carousel slide, find the carousel block in index.html. You will need to alter the <a>,
+   <img>, and <figcaption> tags. Change the href="..." attribute to the site you want the user to
+   open when they click the altered slide. Change the src="path/to/new/image" to the new image's
+   path, as well as the alt="..." attribute. You may also wish to change the height and width tags
+   accordingly to enforce expected behavior. Simply alter the content of <figcaption> to the 
+   desired display caption and the new slide has been inserted in place of the old one!
+
+-To add a slide, copy and paste a slide (from <a class="carousel__link" ... > to its </a>) and 
+   change the attributes according to the instructions above. The script will draw the correct
+   amount of dots and update the navigation behavior accordingly. To remove a slide, simply
+   delete the corresponding block.
+
+
+========|
+OUR WORK|
+========|
+
+-To change the banner image, alter the .hero--our-work background-image property's url('...') with
+   path/to/new/image.
+
+-To update the images on a particular project's panel, change the <img> tag's src, alt, width, and
+   height.
+
+-To update the title or body text of a panel, change the content of the <h3> or <p> tags
+   respectively.
+
+-To add a panel for a new project, copy and paste an <div class="work__panel flow"> to </div>
+   block and alter its images, title, and body text accordingly.
+
+
+===================|
+RESULTS & RESOURCES|
+===================|
+
+-Instructions for modifying the carousel here are the same as above.
+
+-To change the resource box's image, change the url('...') of .resource-box's background-image
+   attribute to url('path/to/new/image') in styles.css.
+
+-To change a link in the resource box, find the corresponding <a class="resource-box__link" ...> 
+   tag in results.html and change the href attribute to the desired link. Change the content of
+   the tag to alter the display text. 
+
+-To add a link, copy and paste from <a class="resource-box__link" ...> to its </a> and change the
+   link as above.
+
+-To change an article on the results timeline, find the corresponding <article> tag in
+   results.html. First prepare the independent article page by adding the article to a new page
+   using article-template.html. Alter the title on that page and insert the body of the article,
+   seperated by paragraphs in different <p> tags. Save the page to a new document and call it 
+   "[ARTICLE TITLE].html", inserting the title of the article at [ARTICLE TITLE], all lowercase
+   and with spaces replaced by dashes.  To alter the title, change the content of the  
+   <a class="news__title" ...>, and link to the new article page by changing the href attribute
+   to href="[ARTICLE TITLE].html". Insert one paragraph of the preview to the content of the
+   <p> tag. Change the <time> tag content and datetime tag to the appropriate MM/DD/YYYY of the
+   result and to datetime="YYYY-MM-DD", replaced by the date of the result. Finally, change the
+   href attribute of the [Read more...] text to href="[ARTICLE TITLE].html"
+
+-To add a result to the timeline, copy and paste an <article ...> to </article> block, place it
+   in order where it should appear, and modify the copied article as above.
+
+========|
+ABOUT US|
+========|
+
+-To change the banner image, alter the .hero--about-us background-image property's url('...') with
+   path/to/new/image in styles.css.
+
+-To change the portrait image next to the organization bio, change the src attribute of the <img>
+   with class="portrait" to src="path/to/new/image", the alt text, and the width/height accordingly.
+
+-To change the organization bio or title, change the <p> tags in the first <div class="flow"> or the
+   <h2> tag respectively.
+
+-To update the values banner, 
+

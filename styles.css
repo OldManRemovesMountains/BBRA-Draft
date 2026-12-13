@@ -449,7 +449,7 @@ carousel__link {
 .hero {
   background:
     linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
-    url(media/landscape-placeholder.png) center / cover;
+    url(media/hero.jpg) center / cover;
   display: grid;
   padding: clamp(4rem, 10vw, 7rem) var(--gutter);
   place-items: center;
@@ -464,6 +464,19 @@ carousel__link {
 .hero--slim {
   min-height: 20svh;
 }
+
+.hero--about {
+  background:
+    linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
+    url(media/about.jpg) center 40% / cover;
+}
+
+.hero--work {
+  background:
+    linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
+    url(media/work.jpg) center 20% / cover;
+}
+
 
 /* .media */
 .media {
@@ -637,7 +650,7 @@ carousel__link {
 }
 
 .quote__text {
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem);
   font-weight: 700;
 }
 
