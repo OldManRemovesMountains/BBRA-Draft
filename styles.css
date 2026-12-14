@@ -200,10 +200,11 @@ ol[role='list'] {
   width: 100%;
 }
 
-carousel__link {
-    display: block;
-    height: 100%;
+.carousel__link {
+  display: block;
+  height: 100%;
 }
+
 .carousel__caption {
   background: linear-gradient(to top, rgb(0 0 0 / 80%) calc(100% - 2rem), transparent);
   color: #fff;
@@ -319,6 +320,15 @@ carousel__link {
 .carousel--hero .carousel__viewport {
   aspect-ratio: auto;
   height: 100cqh;
+}
+
+/* Stands on its own below the projects, so it sets its own height. */
+.carousel--feature {
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  max-width: 40rem;
+  min-height: 0;
+  width: 100%;
 }
 
 @media (max-width: 64rem) {
@@ -449,7 +459,8 @@ carousel__link {
 .hero {
   background:
     linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
-    url(media/hero.jpg) center / cover;
+    url(media/hero.webp) center / cover;
+  background-color: rgb(52 60 54);
   display: grid;
   padding: clamp(4rem, 10vw, 7rem) var(--gutter);
   place-items: center;
@@ -468,19 +479,22 @@ carousel__link {
 .hero--about {
   background:
     linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
-    url(media/about.jpg) center 20% / cover;
+    url(media/about.webp) center 20% / cover;
+  background-color: rgb(52 60 54);
 }
 
 .hero--work {
   background:
     linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
-    url(media/work.jpg) center / cover;
+    url(media/work.webp) center / cover;
+  background-color: rgb(52 60 54);
 }
 
 .hero--contact {
     background:
 	linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
-	url(media/contact.jpg) center 74% / cover;
+	url(media/contact.webp) center 74% / cover;
+    background-color: rgb(52 60 54);
 }
 
 /* .media */
@@ -629,22 +643,34 @@ carousel__link {
 /* .projects */
 .projects {
   display: grid;
-  gap: 1rem;
+  gap: 2.5rem;
   margin-inline: auto;
-  max-width: 36rem;
+  max-width: 40rem;
+  width: 100%;
 }
 
+.projects__item {
+  align-items: flex-start;
+  column-gap: 1.25rem;
+}
+
+/* Moves the icon down so its top edge lines up with the top of the title's capital
+   letters. Tuned to the title's font size and line-height below. */
 .projects__icon {
-  width: 6.25rem;
+  flex: none;
+  margin-block-start: 0.2rem;
+  width: clamp(3.5rem, 15vw, 6.25rem);
 }
 
 .projects__title {
   font-size: 1.125rem;
-  margin-block-end: 0.25rem;
+  line-height: 1.25;
+  margin-block-end: 0.375rem;
 }
 
 .projects__description {
   font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 /* .quote*/
