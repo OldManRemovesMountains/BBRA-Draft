@@ -468,15 +468,20 @@ carousel__link {
 .hero--about {
   background:
     linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
-    url(media/about.jpg) center 40% / cover;
+    url(media/about.jpg) center 20% / cover;
 }
 
 .hero--work {
   background:
     linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
-    url(media/work.jpg) center 20% / cover;
+    url(media/work.jpg) center / cover;
 }
 
+.hero--contact {
+    background:
+	linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
+	url(media/contact.jpg) center 74% / cover;
+}
 
 /* .media */
 .media {
