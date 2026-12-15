@@ -200,11 +200,10 @@ ol[role='list'] {
   width: 100%;
 }
 
-.carousel__link {
-  display: block;
-  height: 100%;
+carousel__link {
+    display: block;
+    height: 100%;
 }
-
 .carousel__caption {
   background: linear-gradient(to top, rgb(0 0 0 / 80%) calc(100% - 2rem), transparent);
   color: #fff;
@@ -320,15 +319,6 @@ ol[role='list'] {
 .carousel--hero .carousel__viewport {
   aspect-ratio: auto;
   height: 100cqh;
-}
-
-/* Stands on its own below the projects, so it sets its own height. */
-.carousel--feature {
-  aspect-ratio: 16 / 9;
-  margin-inline: auto;
-  max-width: 40rem;
-  min-height: 0;
-  width: 100%;
 }
 
 @media (max-width: 64rem) {
@@ -480,21 +470,18 @@ ol[role='list'] {
   background:
     linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
     url(media/about.webp) center 20% / cover;
-  background-color: rgb(52 60 54);
 }
 
 .hero--work {
   background:
     linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
     url(media/work.webp) center / cover;
-  background-color: rgb(52 60 54);
 }
 
 .hero--contact {
     background:
 	linear-gradient(rgb(0 0 0 / 50%), rgb(0 0 0 / 50%)),
 	url(media/contact.webp) center 74% / cover;
-    background-color: rgb(52 60 54);
 }
 
 /* .media */
@@ -643,10 +630,9 @@ ol[role='list'] {
 /* .projects */
 .projects {
   display: grid;
-  gap: 2.5rem;
+  gap: 1rem;
   margin-inline: auto;
-  max-width: 40rem;
-  width: 100%;
+  max-width: 36rem;
 }
 
 .projects__item {
@@ -654,12 +640,10 @@ ol[role='list'] {
   column-gap: 1.25rem;
 }
 
-/* Moves the icon down so its top edge lines up with the top of the title's capital
-   letters. Tuned to the title's font size and line-height below. */
 .projects__icon {
   flex: none;
   margin-block-start: 0.2rem;
-  width: clamp(3.5rem, 15vw, 6.25rem);
+  width: 6.25rem;
 }
 
 .projects__title {
