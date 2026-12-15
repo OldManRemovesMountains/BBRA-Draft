@@ -200,10 +200,11 @@ ol[role='list'] {
   width: 100%;
 }
 
-carousel__link {
+.carousel__link {
     display: block;
     height: 100%;
 }
+
 .carousel__caption {
   background: linear-gradient(to top, rgb(0 0 0 / 80%) calc(100% - 2rem), transparent);
   color: #fff;
@@ -612,13 +613,10 @@ carousel__link {
 
 /* .portrait*/
 .portrait {
-  align-self: stretch;
-  aspect-ratio: auto;
-  contain: size;
+  aspect-ratio: 2 / 3;
   justify-self: end;
-  min-height: 12rem;
   object-fit: cover;
-  width: 25vw;
+  width: clamp(16rem, 32vw, 26rem);
 }
 
 @media (max-width: 64rem) {
